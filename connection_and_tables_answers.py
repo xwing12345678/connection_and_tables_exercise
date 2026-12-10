@@ -61,8 +61,8 @@ def table_check(sql_command:str,connection,connection_params:dict[str, str|int])
         connection.commit()
     finally:
         connection.close()   
-# table_check(create_students_sql,connection,connection_params)
-# table_check(create_students_sql,connection,connection_params)
+table_check(create_students_sql,connection,connection_params)
+table_check(create_students_sql,connection,connection_params)
 
 # T4
 insert_students_command = '''INSERT INTO students (name, age, email)
@@ -86,7 +86,15 @@ def insert_into_table(table_name:str,insert_command:str,connection,connection_pa
 
 print(insert_into_table(table_name,insert_students_command,connection,connection_params))
 
+#T5
+insert_duplicate_student = '''INSERT INTO students (name, age, email)
+VALUES ('Dana', 24, 'dana@mail.com'); '''
+insert_into_table(table_name,insert_duplicate_student,connection,connection_params)
 
+null_age_student_command = ''' INSERT INTO students (name, age, email)
+VALUES ('Bob', NUll, 'bob@mail.com'); '''
+
+insert_into_table(table_name,null_age_student_command,connection,connection_params)
 
 
 
