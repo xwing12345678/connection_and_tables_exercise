@@ -6,7 +6,7 @@ from mysql.connector.pooling import PooledMySQLConnection
 
 # from the presentation 1 
 
-connection_params:dict ={
+connection_params:dict[str,str|int] ={
 'host':"localhost",
 'port':3306,
 'user':"root",
@@ -52,7 +52,7 @@ email VARCHAR(100) NOT NULL UNIQUE
 );
 '''
 
-def table_check(sql_command:str,connection,connection_params:dict[str, str|int]):
+def table_check(sql_command:str,connection:MySQLConnectionAbstract | PooledMySQLConnection | None,connection_params:dict[str, str|int]):
     connection = get_connection(connection,connection_params)
     try:
         cursor = connection.cursor()
@@ -70,7 +70,7 @@ VALUES ('Dana', 24, 'dana@mail.com'),
 ('Avi', 31, 'avi@mail.com'),
 ('Noa', 22, 'noa@mail.com'); '''
 table_name = 'students'
-def insert_into_table(table_name:str,insert_command:str,connection,connection_params:dict[str, str|int]):
+def insert_into_table(table_name:str,insert_command:str,connection:MySQLConnectionAbstract | PooledMySQLConnection | None,connection_params:dict[str, str|int]):
     connection = get_connection(connection,connection_params)
     try:
         cursor = connection.cursor()
