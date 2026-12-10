@@ -10,8 +10,7 @@ connection_params:dict ={
 'port':3306,
 'user':"root",
 'password':"kodkod"
-,'database':"school",
-}
+,'database':"school"}
 
 def get_connection(
     existing_conn: MySQLConnectionAbstract | PooledMySQLConnection | None = None,
@@ -20,6 +19,7 @@ def get_connection(
     if existing_conn is not None and existing_conn.is_connected():
         return existing_conn
     return mysql.connector.connect(**config_params)
+
 connection = get_connection(None,connection_params)
 
 # T1
@@ -62,3 +62,29 @@ def table_check(sql_command:str,connection,connection_params:dict[str, str|int])
         connection.close()   
 table_check(create_students_sql,connection,connection_params)
 table_check(create_students_sql,connection,connection_params)
+
+# T4
+insert_students_command = '''INSERT INTO students (name, age, email)
+VALUES ('Dana', 24, 'dana@mail.com');
+('Avi', 31, 'avi@mail.com'),
+('Noa', 22, 'noa@mail.com'); '''
+
+def insert_into_table(insert_command:str,connection,connection_params:dict[str, str|int])->str:
+    connection = get_connection(connection,connection_params)
+    try:
+        cursor = connection.cursor()
+        cursor.execute(create_students_sql)
+        connection.commit()
+        rows = cursor.fetchall()
+        return f"Rows:{len(rows)} " 
+    except Exception as Ex:
+        print(f'Rejected: {Ex}')       
+    finally:
+        connection.close()
+
+insert_into_table(insert_students_command,connection,connection_params)
+
+#T5
+
+
+
