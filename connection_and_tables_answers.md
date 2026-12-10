@@ -17,7 +17,11 @@
 
 1\. מה ההבדל בין Connection לבין Cursor?
 
-2\. מה ההבדל בין fetchone() ל-fetchall()?
+connection manages the comunication betweeen the programer and the db while curor manages actions
+
+2\. מה ההבדל בין fetchone() ל-fetchall() ?
+
+fetch one gets one fetch all gets all
 
 # **תרגיל 3: CREATE TABLE IF NOT EXISTS**
 
